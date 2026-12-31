@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 import os
 
-from session_bridge import installer
+import pytest
+
+from session_bridge import cli, installer
 
 
 def test_install_doctor_uninstall_all_clients(tmp_home) -> None:
@@ -91,3 +93,13 @@ def test_uninstall_all_expands_to_supported_clients(tmp_home) -> None:
 
     assert [entry["client"] for entry in result["clients"]] == list(installer.SUPPORTED_CLIENTS)
     assert result == installer.uninstall(home=home, dry_run=True)
+
+
+@pytest.mark.parametrize("command", ["install", "uninstall"])
+def test_unknown_client_is_a_usage_error_not_a_traceback(command, capsys) -> None:
+    with pytest.raises(SystemExit) as excinfo:
+        cli.main([command, "--clients", "bogus", "--dry-run"])
+    assert excinfo.value.code == 2
+    err = capsys.readouterr().err
+    assert "Unsupported client 'bogus'" in err
+    assert "Traceback" not in err
