@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.2.0] - 2026-12-31
 
-First release on PyPI, as `session-bridge-mcp`. The commands are still
+First release on PyPI, as `session-bridge-hub`. The commands are still
 `session-bridge` and `session-bridge-mcp`. If you installed v0.1.0 from GitHub,
 run `uv tool uninstall session-bridge` or `pipx uninstall session-bridge` before
 installing the new package.

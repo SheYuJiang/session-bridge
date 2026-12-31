@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/session-bridge-mcp/
+      url: https://pypi.org/project/session-bridge-hub/
     permissions:
       id-token: write
     steps:

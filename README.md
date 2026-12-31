@@ -8,7 +8,7 @@
 
   <p>
     <a href="https://github.com/jordanrburger/session-bridge/actions/workflows/ci.yml"><img src="https://github.com/jordanrburger/session-bridge/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-    <a href="https://pypi.org/project/session-bridge-mcp/"><img src="https://img.shields.io/badge/python-3.9%2B-3776ab?logo=python&logoColor=white" alt="Python 3.9+"></a>
+    <a href="https://pypi.org/project/session-bridge-hub/"><img src="https://img.shields.io/badge/python-3.9%2B-3776ab?logo=python&logoColor=white" alt="Python 3.9+"></a>
     <img src="https://img.shields.io/badge/runtime%20deps-0%20(stdlib)-10b981" alt="Zero runtime dependencies">
     <img src="https://img.shields.io/badge/MCP%20tools-25-6366f1" alt="25 MCP tools">
     <img src="https://img.shields.io/badge/A2A-0.3.0%20%2B%20doorbell-0ea5e9" alt="A2A 0.3.0">
@@ -46,12 +46,12 @@ Switching between coding agents shouldn't mean copy-pasting transcripts, steppin
 Install persistently with `uv` or `pipx` (recommended so hooks run a local binary without cold-start delays):
 
 ```bash
-uv tool install session-bridge-mcp
+uv tool install session-bridge-hub
 # or
-pipx install session-bridge-mcp
+pipx install session-bridge-hub
 ```
 
-The PyPI package is `session-bridge-mcp`; the command it installs is `session-bridge`. If you installed v0.1.0 from GitHub, remove it first with `uv tool uninstall session-bridge` or `pipx uninstall session-bridge`. Your ledger is kept.
+The PyPI package is `session-bridge-hub`; the command it installs is `session-bridge`. If you installed v0.1.0 from GitHub, remove it first with `uv tool uninstall session-bridge` or `pipx uninstall session-bridge`. Your ledger is kept.
 
 Or from a local checkout:
 

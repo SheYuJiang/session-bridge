@@ -52,7 +52,7 @@ def resolve_commands(
     ephemeral = _is_ephemeral_path(py) or bool(candidate_bin and _is_ephemeral_path(candidate_bin))
     warning = (
         "Running from an ephemeral environment; install persistently with "
-        "`uv tool install session-bridge-mcp` or `pipx install session-bridge-mcp` for fast, reliable hooks."
+        "`uv tool install session-bridge-hub` or `pipx install session-bridge-hub` for fast, reliable hooks."
         if ephemeral
         else ""
     )
