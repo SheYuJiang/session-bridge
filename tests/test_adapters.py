@@ -39,6 +39,12 @@ def test_list_claude_sessions_rejects_non_positive_limit() -> None:
             claude.list_claude_sessions(limit=limit)
 
 
+def test_search_claude_sessions_rejects_non_positive_limit() -> None:
+    for limit in (0, -1):
+        with pytest.raises(ValueError, match="limit must be >= 1"):
+            claude.search_claude_sessions("parser", limit=limit)
+
+
 def test_antigravity_adapter(tmp_home) -> None:
     home = tmp_home["home"]
     seed_antigravity_session(home)
@@ -119,6 +125,16 @@ def test_gemini_adapter_json_and_jsonl(tmp_home) -> None:
     assert len(hits) == 1
 
 
+@pytest.mark.parametrize("limit", [0, -1])
+def test_search_gemini_sessions_checks_limit_before_discovery(tmp_home, monkeypatch, limit) -> None:
+    def unexpected_discovery(home):
+        pytest.fail("invalid limits should not trigger session discovery")
+
+    monkeypatch.setattr(gemini.paths, "gemini_roots", unexpected_discovery)
+    with pytest.raises(ValueError, match="limit must be >= 1"):
+        gemini.search_gemini_sessions("cache TTL", limit=limit, home=tmp_home["home"])
+
+
 def test_list_gemini_sessions_rejects_non_positive_limit(tmp_home) -> None:
     home = tmp_home["home"]
     seed_gemini_sessions(home)
@@ -180,6 +196,12 @@ def test_list_codex_sessions_rejects_non_positive_limit() -> None:
             assert str(exc) == "limit must be >= 1"
         else:
             raise AssertionError(f"limit={limit} should have raised ValueError")
+
+def test_search_codex_sessions_rejects_non_positive_limit() -> None:
+    for limit in (0, -1):
+        with pytest.raises(ValueError, match="limit must be >= 1"):
+            codex.search_codex_sessions("parser", limit=limit)
+
 
 def test_list_antigravity_sessions_rejects_non_positive_limit() -> None:
     for limit in (0, -1, -3):
