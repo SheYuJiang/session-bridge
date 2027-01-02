@@ -191,6 +191,12 @@ def test_list_codex_sessions_rejects_non_positive_limit() -> None:
         else:
             raise AssertionError(f"limit={limit} should have raised ValueError")
 
+def test_search_codex_sessions_rejects_non_positive_limit() -> None:
+    for limit in (0, -1):
+        with pytest.raises(ValueError, match="limit must be >= 1"):
+            codex.search_codex_sessions("parser", limit=limit)
+
+
 def test_list_antigravity_sessions_rejects_non_positive_limit() -> None:
     for limit in (0, -1, -3):
         try:

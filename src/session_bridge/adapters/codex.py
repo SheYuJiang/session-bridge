@@ -412,6 +412,8 @@ def search_codex_sessions(
     limit: int = 15,
     home: Optional[Path] = None,
 ) -> Dict[str, Any]:
+    if limit < 1:
+        raise ValueError("limit must be >= 1")
     q = query.strip()
     if not q:
         return {"error": "query must be non-empty"}
